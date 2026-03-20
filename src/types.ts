@@ -1,6 +1,30 @@
 import type { StoreApi } from 'zustand'
 import type React from 'react'
 
+// Plugin Components Using React Hooks
+// ====================================
+// When creating React components in plugins that use hooks (useState, useMemo, etc.),
+// you MUST pass hooks from context.React via props to avoid "Invalid hook call" errors.
+//
+// The bundled plugin code uses a different React instance than the host application.
+// Direct imports from 'react' will cause runtime errors.
+//
+// CORRECT PATTERN:
+// ----------------
+// Component receives hooks as props:
+//   interface MyProps { useState: UseStateFn; useMemo: UseMemoFn }
+//   export function MyComponent({ useState, useMemo }: MyProps) { ... }
+//
+// Plugin passes hooks from context.React when registering:
+//   context.registerTab({
+//     component: (props) => <MyComponent {...props} useState={context.React.useState} useMemo={context.React.useMemo} />
+//   })
+//
+// WRONG PATTERN:
+// --------------
+//   import { useState, useMemo } from 'react'  // Causes "Invalid hook call" error!
+//   export function MyComponent() { const [x, setX] = useState(0) ... }
+
 export type CategoryId = 'core' | 'feature' | 'integration' | 'experimental'
 
 export const PluginLifecyclePhase = {
