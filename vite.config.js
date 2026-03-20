@@ -12,6 +12,9 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       external: ['react', 'react-dom'],
+      output: {
+        exports: 'default',
+      },
     },
   },
   platform: 'browser',
