@@ -11,7 +11,6 @@ export default defineConfig({
     outDir: 'dist',
     emptyOutDir: true,
     rollupOptions: {
-      external: ['react', 'react-dom', 'react-dom/client'],
       output: {
         exports: 'default',
       },
